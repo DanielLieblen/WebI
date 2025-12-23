@@ -1,0 +1,264 @@
+/* reset basico e melhoria do texto geral */
+@charset "UTF-8";
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* melhoria do texto body */
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    padding: 80px;
+}
+
+/* estilo do cabeçalho */
+.cabecalho{
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.cabecalho.scrolled{
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+
+/* estilo do logo */
+.logo{
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+} 
+
+.logo img{
+    height: 50px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    margin-right: 10px;
+}
+
+.logo-titulo{
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+    letter-spacing: 0.5px;
+}
+
+.logo-subtitulo{
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+
+.menu-principal ul{
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.menu-principal a{
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+.menu-principal a:hover{
+    color: #007bff;
+}
+
+.menu-principal a::after{
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #007bff;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.menu-principal a:hover::after{
+    width: 100%;
+}
+/* o : é usado quando se da um estado de um determinado elemento 
+no exemplo acima é o do menu principal a:hover*/
+/* no segundo caso, onde :: existe a criação de um novo estado virtual para depois que o a:hover for ativado
+ou seja está estilizando um estado virtual criado pelo programador */
+
+
+/* estilo do menu hamburguer */
+.menu-hamburguer{
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.menu-hamburguer span{
+    height: 3px;
+    width: 100%;
+    background-color: #333;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* animação do menu hamburguer para X */
+.menu-hamburguer.ativo span:nth-child(1){
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-hamburguer.ativo span:nth-child(2){
+    opacity: 0;
+}
+
+.menu-hamburguer.ativo span:nth-child(3){
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.btn-reserva:hover{
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+
+/* responsividade */
+/* começando pelo mobile */
+@media only screen and (max-width:768px){
+    .container{
+        padding: 0 15px;
+        height: 70px;
+    }
+
+   .menu-hamburguer{
+        display:flex;
+   }
+
+   .menu-principal{
+        position: fixed;
+        top: 70px;
+        left: -100px; /* esconde fora da tela */        
+        width: 80%;
+        height: calc(100vh-70px);
+        background-color: #fff;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        transition:left 0.5s ease;
+        padding-top:40px 20px;
+        z-index: 999;
+        overflow-y: auto;
+    }
+    .menu-principal.menu-hamburguer.ativo{
+        left:0;
+    }
+    .menu-principal ul{
+        flex-direction: column;
+        align-items:flex-start;
+        gap: 20px;
+    }
+    .menu-principal li{
+        margin:0;
+        width: 100%;
+    }
+    .menu-principal a{
+        font-size: 18px;
+        padding: 10px 0;
+        display: block;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+
+    }
+
+    .menu-principal a::after{
+        /* remove a animação do mobile */
+        display: none;
+    }
+    .logo img{
+        height: 40px;
+        /* logo menor no mobile */
+    }
+
+    .btn-reserva{
+        margin: 20px 0 0 0;
+        width: 100%;
+    }
+
+}
+
+/* tablet */
+@media only screen and (min-width:769px) and (max-width: 899px){
+    .menu-principal ul{
+        gap: 15px;
+    }
+
+    .menu-principal a{
+        font-size: 15px;
+    }
+
+    .logo-titulo{
+        font-size: 1.3rem;
+    }
+    
+}
+/* desktop 1 */
+@media only screen and (min-width:900px) and (max-width: 1100px){
+    .container{
+        max-width: 9000px;
+    }
+    
+}
+
+
+/* desktop 2 - grande 1200px + */
+
+@media only screen and (min-width: 1200){
+    .container{
+        max-width: 1200px;
+    }
+}
+
+/* controle de acessibilidade */
+
+.menu-principal a:focus{
+    outline: 2px solid #007bff;
+    outline-offset: 4px;
+}
+
+/* indicador de pagina ativa */
+.menu-principal a.ativo{
+    color: #007bff;
+}
+
+.menu-principal a.ativo::after{
+    width: 100%;
+}

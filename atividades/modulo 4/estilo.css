@@ -1,0 +1,59 @@
+@charset "utf-8";
+
+body{
+    background-color:lightcoral;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+h1{
+    text-align: center;
+    color: saddlebrown;
+    text-decoration:underline;
+}
+/* id usa cerquilha */
+#maluco{
+    text-decoration: solid;
+    color: blueviolet;
+}
+
+h2{
+    text-align: end;
+    color: beige;
+    text-decoration:overline;
+}
+p{
+    color: white;
+    text-align: justify;
+    text-transform: uppercase;
+    text-indent: 12%;
+    letter-spacing: 9;
+    text-decoration:line-through overline;
+
+    
+}
+a{
+    text-decoration: none;
+}
+
+/* class usa ponto */
+.prepara{
+    text-align: center;
+    text-decoration: line-through;
+  
+}
+.nossa{
+    text-align: end;
+    text-emphasis: none;
+    text-decoration: none;
+}
+
+/* p é filho de div */
+div p{
+    color: bisque;
+}
+
+div > p{
+    color: teal;
+}
+#unico{
+    color: #000;
+}

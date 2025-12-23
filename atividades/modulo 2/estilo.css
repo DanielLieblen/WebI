@@ -1,0 +1,18 @@
+@charset "utf-8";
+
+body{
+    background-color:lightcoral;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+h1{
+    text-align: center;
+    color: saddlebrown;
+}
+h2{
+    text-align: end;
+    color: beige;
+}
+p{
+    color: white;
+    text-align: justify;
+}

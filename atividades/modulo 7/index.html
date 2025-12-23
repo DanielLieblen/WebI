@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Restaurante Sabor da Casa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- favicon opcional -->
+  <link rel="icon" href="dish.png" type="image/x-icon">
+    <link rel="stylesheet" href="estilo.css">
+
+</head>
+<body>
+
+  <header>
+    <h1>Restaurante Sabor da Casa</h1>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <!-- linha 1: sobre(6) + destaque (6) -->
+    <section id="sobre" class="col-6 bloco">
+      <h2>Sobre nós</h2>
+      <p>
+        O <span class="destaque">Sabor da Casa</span> é um restaurante familiar,
+        especializado em comida caseira preparada com ingredientes frescos.
+      </p>
+    </section>
+
+    <aside class="col-6 bloco">
+        <h2>Destaque do Dia</h2>
+        <p>Prato feito especial com sobremesa inclusa.</p>
+    </aside>
+    <!-- linha 2: tres colunas de cardapio (4 + 4 + 4) -->
+    <section id="cardapio" class="col-12 bloco">
+      <h2>Cardápio</h2>
+      <p>Conheça algumas opções:</p>
+    </section>
+
+    <article class="col-4 bloco">
+        <h3>Pratos principais</h3>
+        <ul>
+        <li>Prato feito do dia</li>
+        <li>Frango grelhado com salada</li>
+        <li>Lasanha à bolonhesa</li>
+      </ul>
+    </article>
+
+    <article class="col-4 bloco">
+        <h3>Acompanhamentos</h3>
+            <ul>
+                <li>Arroz branco ou integral</li>
+                <li>Feijão</li>
+                <li>Legumes salteados</li>
+            </ul>
+    </article>
+
+    <article class="col-4 bloco">
+    <h3>Bebidas</h3>
+      <ul>
+        <li>Suco natural</li>
+        <li>Refrigerante</li>
+        <li>Água com ou sem gás</li>
+      </ul>
+    </article>
+
+
+<!-- contato ocupa uma linha inteira (12) -->
+    <section id="contato" class="col-12 bloco">
+      <h2>Contato</h2>
+      <p>Telefone: (99) 9999-9999</p>
+      <p>Endereço: Rua Exemplo, 123 - Centro</p>
+      <p>Horário: Segunda a sábado, das 11h às 22h.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Restaurante Sabor da Casa</p>
+  </footer>
+
+</body>
+</html>
